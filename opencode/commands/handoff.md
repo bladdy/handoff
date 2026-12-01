@@ -11,8 +11,11 @@ Follow these steps in order.
 
 2. If the skill is not installed, stop. Do not improvise a handoff. Print these
    installation paths and ask the user to install it, then retry:
-   - global:  ~/.config/opencode/skills/handoff/
+   - global:  ~/.agents/skills/handoff/ or ~/.config/opencode/skills/handoff/
    - project: .opencode/skills/handoff/
+   Installing the skill does not install this command. The command file itself
+   lives in a commands directory (~/.config/opencode/commands/handoff.md or
+   .opencode/commands/handoff.md).
 
 3. Choose the mode from $ARGUMENTS:
    - Contains `resume`, `reanudar`, `continuar`, `retomar` or `where were we`

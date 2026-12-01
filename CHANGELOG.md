@@ -5,6 +5,64 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.0] — 2026-12-01
+
+This release makes the project installable with the `skills` CLI
+(`npx skills add owner/repo --skill handoff`). The skill contract — six sections,
+anchor, recovery protocol — is unchanged.
+
+### Added
+
+- **`npx skills` distribution.** The repository now exposes the standard
+  `skills/handoff/SKILL.md` layout, so the Vercel `skills` CLI discovers it.
+  Global install lands in `~/.agents/skills/handoff/`, which OpenCode reads.
+- **`docs/RELEASING.md`**: semantic version policy, the single source of truth
+  for the version, the release checklist and the rollback procedure.
+- **Install, update and uninstall documentation** for global and per-project
+  scopes, including a manual path for machines without Node.
+- **A separate section for the OpenCode `/handoff` command**, stating explicitly
+  that installing the skill does not install the command.
+- **Validation table** in the README and a full log in `docs/VALIDATION.md`, with
+  the commands that were actually run and their results, including the negative
+  project-scope result.
+- `.gitattributes` (LF everywhere) and `.gitignore` (consumer artifacts such as
+  `.agents/`, `.opencode/` and `skills-lock.json`).
+- A copy of `LICENSE` inside `skills/handoff/` so it travels with the installed
+  skill.
+
+### Changed
+
+- `SKILL.md` moved from the repository root to `skills/handoff/SKILL.md`.
+- The examples moved with it to `skills/handoff/examples/`, so their relative
+  links keep working after installation.
+- `metadata.version` bumped to `2.1.0`.
+- `README.md` rewritten around the `npx` flow, with an introduction to Agent
+  Skills for first-time users, platform notes and troubleshooting.
+- The `/handoff` command now lists both accepted global skill locations
+  (`~/.agents/skills/` and `~/.config/opencode/skills/`) and repeats that the
+  command must be installed separately.
+
+### Fixed
+
+- The README no longer implies that installing a skill installs its OpenCode
+  command.
+- Project-scope installs document the OpenCode 2.3.2 behaviour: the CLI copies to
+  `.agents/skills/`, which that version did not load, so the documented flow
+  moves the folder to `.opencode/skills/`.
+
+### Migration from 2.0.0
+
+| 2.0.0 path | 2.1.0 path |
+|---|---|
+| `SKILL.md` | `skills/handoff/SKILL.md` |
+| `examples/HANDOFF.example.md` | `skills/handoff/examples/HANDOFF.example.md` |
+| `examples/HANDOFF.example.no-git.md` | `skills/handoff/examples/HANDOFF.example.no-git.md` |
+| `opencode/commands/handoff.md` | unchanged |
+| `README.md`, `CHANGELOG.md`, `LICENSE` | unchanged |
+
+Manual installs from 2.0.0 keep working; no content change is required. The new
+layout only matters for `npx skills`.
+
 ## [2.0.0] — 2026-12-01
 
 This release restructures the handoff template and adds resume support. It is a

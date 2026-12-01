@@ -1,0 +1,6 @@
+# Skill installer artifacts created by consumers, not part of this repository
+.agents/
+.claude/
+.opencode/
+skills-lock.json
+node_modules/

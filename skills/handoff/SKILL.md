@@ -5,7 +5,7 @@ license: MIT
 compatibility: Any agent that loads SKILL.md files. File read/write access and a shell are enough. Git is optional; no network, runtime or package manager required.
 metadata:
   author: bladdy
-  version: "2.0.0"
+  version: "2.1.0"
   standard: agentskills.io
 ---
 
