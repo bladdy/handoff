@@ -363,11 +363,12 @@ OpenCode 2.3.2:
 | Instalación por proyecto con `-a opencode` | Copiada a `.agents/skills/handoff`, **no cargada** por OpenCode 2.3.2 |
 | Movida a `.opencode/skills/handoff` | `handoff` presente en la API de OpenCode |
 | `skills-ref validate skills/handoff` | `Valid skill` |
+| Instalación global desde GitHub (`-g`) tras publicar `v2.1.0` | `handoff` 2.1.0 en `~/.agents/skills/handoff`, hash idéntico al repo |
+| Instalación de proyecto desde GitHub + mover a `.opencode/skills` | Reconocida por OpenCode |
 
-No se probó la instalación desde GitHub porque los cambios de esta versión aún
-no se han publicado. Tampoco se probó en Linux ni macOS: los comandos son POSIX
-estándar, pero no se ejecutaron aquí. El registro completo está en
-[`docs/VALIDATION.md`](docs/VALIDATION.md).
+La instalación remota se validó después de publicar `v2.1.0`. Linux y macOS no se
+probaron: los comandos son POSIX estándar, pero no se ejecutaron aquí. El
+registro completo está en [`docs/VALIDATION.md`](docs/VALIDATION.md).
 
 ### Límites honestos
 
@@ -742,10 +743,12 @@ Run on 2026-12-01 on Windows 11, Node 24.22.3, `skills` CLI 1.9.1 and OpenCode
 | Project install with `-a opencode` | Copied to `.agents/skills/handoff`, **not loaded** by OpenCode 2.3.2 |
 | Moved to `.opencode/skills/handoff` | `handoff` present in the OpenCode API |
 | `skills-ref validate skills/handoff` | `Valid skill` |
+| Global install from GitHub (`-g`) after publishing `v2.1.0` | `handoff` 2.1.0 at `~/.agents/skills/handoff`, hash identical to the repo |
+| Project install from GitHub + move to `.opencode/skills` | Recognized by OpenCode |
 
-Installing from GitHub was not tested because this version is not published yet.
-Neither were Linux or macOS: the commands are standard POSIX, but they were not
-executed here. The full log is in [`docs/VALIDATION.md`](docs/VALIDATION.md).
+The remote install was validated after publishing `v2.1.0`. Linux and macOS were
+not tested: the commands are standard POSIX, but they were not executed here.
+The full log is in [`docs/VALIDATION.md`](docs/VALIDATION.md).
 
 ### Honest limits
 
